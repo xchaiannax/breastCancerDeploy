@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Breast Cancer Classification</title>
+</head>
+<body>
+    <h2>Breast Cancer Prediction</h2>
+    <p>Enter clinical values on a scale from 1 to 10:</p>
+    <form action="{{ url_for('predict') }}" method="POST">
+        Clump Thickness: <input type="number" name="clump_thickness" min="1" max="10" required><br><br>
+        Uniformity of Cell Size: <input type="number" name="cell_size" min="1" max="10" required><br><br>
+        Uniformity of Cell Shape: <input type="number" name="cell_shape" min="1" max="10" required><br><br>
+        Marginal Adhesion: <input type="number" name="marginal_adhesion" min="1" max="10" required><br><br>
+        Single Epithelial Cell Size: <input type="number" name="epithelial_size" min="1" max="10" required><br><br>
+        Bare Nuclei: <input type="number" name="bare_nuclei" min="1" max="10" required><br><br>
+        Bland Chromatin: <input type="number" name="bland_chromatin" min="1" max="10" required><br><br>
+        Normal Nucleoli: <input type="number" name="normal_nucleoli" min="1" max="10" required><br><br>
+        Mitoses: <input type="number" name="mitoses" min="1" max="10" required><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    <br>
+    My prediction: {{ predict }}
+</body>
+</html>
